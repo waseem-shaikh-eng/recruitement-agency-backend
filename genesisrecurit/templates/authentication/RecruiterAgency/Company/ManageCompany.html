@@ -1,0 +1,98 @@
+{%extends 'RecruiterAgency.html'%}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+	  {%load static%}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="/static/images/favicon.ico">
+	  <title>Manage Client</title>
+      {%block css%}
+        <link rel="stylesheet" href="{%static 'recruit/css/recruit.css'%}?v1.0">
+      {%endblock%}
+
+
+	<!-- Vendors Style-->
+	<link rel="stylesheet" href="{% static 'css/vendors_css.css' %}">
+
+	<!-- Style-->
+	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'css/skin_color.css' %}">
+
+  </head>
+
+<body class="hold-transition light-skin sidebar-mini theme-primary">
+	{%block body%}
+
+  <div class="content-wrapper">
+      <div class="d-flex justify-content-between">
+          <h2>Manage Company</h2>
+          <a href="{%url 'CreateCompany'%}">
+              <button class="btn btn-success">Add new Client</button>
+          </a>
+      </div>
+          <div class="table-responsive">
+            <table class="table">
+                <thead class="bg-info">
+                    <tr>
+                        <th>Full Name</th>
+                        <th>User Type</th>
+                        <th>Created By</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {%if user_list%}
+                {%for user in user_list%}
+                    <tr>
+                        <td>{{user.first_name}} {{user.last_name}}</td>
+                        <td>{{user.get_user_type}}</td>
+                        <td>{{user.created_by.first_name}} {{user.created_by.last_name}}</td>
+                        <td>
+                            <a href="{%url 'UpdateCompany' user.id%}"><button class="btn btn-warning" data-toggle="modal" data-target="#modal-default2">Edit</button></a>
+                            <button class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Delete</button>
+<!--                            Delete Modal-->
+                            <div class="modal fade" id="modal-default">
+                              <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                  <div class="modal-header">
+                                    <h4 class="modal-title">Delete</h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                      <span aria-hidden="true">&times;</span></button>
+                                  </div>
+                                  <div class="modal-body">
+                                    <p>Are you sure want to delete?</p>
+                                  </div>
+                                  <div class="modal-footer">
+                                    <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                    <a href="{%url 'DeleteUser' user.id%}"><button type="button" class="btn btn-primary float-right">Yes</button></a>
+                                  </div>
+                                </div>
+                                <!-- /.modal-content -->
+                              </div>
+                              <!-- /.modal-dialog -->
+                          </div>
+
+                        </td>
+                    </tr>
+                {%endfor%}
+                {%else%}
+                <tr>
+                    <td>No User not found</td>
+                </tr>
+                {%endif%}
+                </tbody>
+            </table>
+        </div>
+  </div>
+    <button type="button" onclick="reset" hidden>reset</button>
+
+
+	{%endblock%}
+
+</body>
+</html>

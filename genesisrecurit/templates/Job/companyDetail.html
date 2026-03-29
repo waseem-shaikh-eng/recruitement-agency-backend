@@ -1,0 +1,73 @@
+{% extends 'IndvidualUser.html' %}
+<head>
+	  {%load static%}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="/static/images/favicon.ico">
+	  <title>Jobs</title>
+      {%block css%}
+        <link rel="stylesheet" href="{%static 'recruit/css/recruit.css'%}?v1.0">
+        <script src="https://cdn.jsdelivr.net/npm/mammoth@1.4.8/mammoth.browser.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/1.10.100/pdf.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.entry.min.js" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/1.10.100/pdf.worker.min.js"></script>
+        <script src="{%static 'recruit/js/helper/helper.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/extractWordDocForSingle.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/extractPDFDocForSingle.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/formAjax.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/form.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/createForm.js'%}?v1.0"></script>
+        <script src="https://code.jquery.com/jquery-1.12.0.min.js"></script>
+        <script src="{%static 'recruit/js/helper/DataStream.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/helper/msg.reader.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/helper/Regex.js'%}?v1.0"></script>
+      {%endblock%}
+
+
+	<!-- Vendors Style-->
+	<link rel="stylesheet" href="{% static 'css/vendors_css.css' %}">
+
+	<!-- Style-->
+	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'css/skin_color.css' %}">
+
+  </head>
+<body class="hold-transition light-skin sidebar-mini theme-primary">
+  {%block body%}
+    <div class="content-wrapper">
+      <h1>{{job_detail_view.position}}</h1> <hr>
+      <div class="d-flex justify-content-between">
+        <h4 class=""><b>Company Name:</b> {{job_detail_view.company_name}}</h4>
+        {%if job_detail_view.company_name.profile%}
+      <div class="me-25 rounded text-left b-1">
+            <img src={{job_detail_view.company_name.profile.url}} class="align-self-center h-60 " alt="">
+      </div>
+        {%endif%}
+      </div>
+      <hr>
+      <h4 style="font-weight: bold;">About Company:</h4> <p style="margin: 10px;">{{job_detail_view.about_company | safe}}</p> <hr>
+        <h4 style="font-weight: bold;">Description:</h4> <p style="margin: 10px;"> {{job_detail_view.description | safe}}</p> <hr>
+        <h4 style="font-weight: bold;">Responsibilites:</h4> <p style="margin: 10px;"> {{job_detail_view.responsibilites | safe}}</p> <hr>
+        <h4 style="font-weight: bold;">Eligibility:</h4> <p style="margin: 10px;">{{job_detail_view.eligibility | safe}}</p> <hr>
+      <div>
+        <h4><b>Summary:</b></h4>
+      <p><b>Experience Required:</b> {{job_detail_view.min_experience}} - {{job_detail_view.max_experience}} Years</p>
+        <p><b>Key Skills:</b> {{job_detail_view.KeySkill}}</p>
+        <p><b>Last Date to Apply:</b> {{job_detail_view.last_date_to_apply}}</p>
+        <p><b>Salary:</b> {{job_detail_view.min_salary}} - {{job_detail_view.max_salary}} $</p> <hr>
+        <p><B>Shift Type:</B> {{job_detail_view.shift_time}}</p>
+        </div>
+        {%if job_detail_view.contact_for%}
+        <p><b>Contact for:</b> {{job_detail_view.contact_for}}</p>
+        {%endif%}
+        <a href="{%url 'ReviewBeforeApply' job_detail_view.id%}" style="color:#fff;"><button type="button" class="btn btn-dark"><b>Apply Now</b></button></a><br><br>
+        <!--<p><b>Last Date to Apply:</b> {{job_detail_viewView.last_date_to_apply}}</p>-->
+        <p><b>posted:</b> {{job_detail_view.posted}}</p>
+        <hr>
+    </div>
+
+  {%endblock%}
+</body>

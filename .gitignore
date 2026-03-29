@@ -1,0 +1,9 @@
+LockTrust/.env
+**/__pycache__
+**/migrations/**.py
+**/migrations/!__init__.py
+media/
+public/
+static/
+tmp/
+venv

@@ -1,0 +1,120 @@
+{% extends 'IndvidualUser.html' %}
+<head>
+	  {%load static%}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="/static/images/favicon.ico">
+	  <title>Jobs</title>
+      {%block css%}
+        <link rel="stylesheet" href="{%static 'recruit/css/recruit.css'%}?v1.0">
+        <script src="https://cdn.jsdelivr.net/npm/mammoth@1.4.8/mammoth.browser.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/1.10.100/pdf.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.entry.min.js" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/1.10.100/pdf.worker.min.js"></script>
+        <script src="{%static 'recruit/js/helper/helper.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/extractWordDocForSingle.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/extractPDFDocForSingle.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/formAjax.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/form.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/createForm.js'%}?v1.0"></script>
+        <script src="https://code.jquery.com/jquery-1.12.0.min.js"></script>
+        <script src="{%static 'recruit/js/helper/DataStream.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/helper/msg.reader.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/helper/Regex.js'%}?v1.0"></script>
+		<script src="{%static 'recruit/js/formAjax.js'%}"></script>
+<!--    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>-->
+
+      {%endblock%}
+
+
+	<!-- Vendors Style-->
+	<link rel="stylesheet" href="{% static 'css/vendors_css.css' %}">
+
+	<!-- Style-->
+	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'css/skin_color.css' %}">
+
+  </head>
+
+<body class="hold-transition light-skin sidebar-mini theme-primary">
+    {%block body%}
+      <div class="content-wrapper">
+	  <div class="container-full">
+		  <form class="input-group shadow p-3 mb-5 bg-body rounded" action="{%url 'Job'%}" id="search-place" autocomplete="off">
+			  <input type="text" class="form-control" name="job" placeholder="Job title, keyword or company name etc." aria-label="Recipient's username" aria-describedby="button-addon2">
+			  <div class="form-control">
+				  <i class="fa fa-map-marker d-inline text-fade"></i>
+				  <input id="id_location" class="form-control border-0 d-inline w-75" name="location" placeholder="location" aria-label="Recipient's username" aria-describedby="button-addon2">
+			  </div>
+			  <button class="btn btn-outline-secondary" type="submit" id="button-addon2" form="search-place"><i class="fa fa-search"></i></button>
+		  </form>
+		<!-- Main content -->
+		<section class="content">
+			<div class="row">
+				{%if jobs%}
+                {%for i in jobs%}
+				<div class="col-lg-4 col-12">
+					<div class="box">
+						<div class="box-body">
+							<div class="">
+								<div class="me-25 rounded b-1">
+									{%if i.job.company_name.profile%}
+									  <img src={{i.company_name.profile.url}} class="align-self-left h-60 " alt="">
+									{%endif%}
+								</div>
+
+								<div class="d-flex flex-column flex-grow-1 my-lg-0 my-10 pe-15">
+									<b class="text-fade fw-600 fs-16">
+										{{i.job.company_name.first_name}}
+									</b>
+									<a href="#" class="text-dark fw-600 hover-danger fs-18">
+										<h3>{{i.job.position}}</h3>
+									</a>
+									<p class="mb-0 text-fade"><i class="fa fa-map-marker"></i> {{i.job.job_location}}</p>
+								</div>
+							</div>
+							<div class="mt-20">
+								<h4 class="text-primary mb-20">Applied on: {{i.applied_on}}</h4>
+<!--								<p class="d-inline-block text-truncate" style="max-width: 150px;">{{i.about_company | safe}}</p>-->
+
+								<div class="d-flex flex-column w-p100 mt-30">
+									<b class="text-dark me-10 fs-16 fw-600 pb-15">
+										Status: {{i.get_status}}
+									</b>
+
+									<div class="progress progress-xs w-p100">
+										<div class="progress-bar bg-danger" role="progressbar" style="width: 65%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+									</div>
+								</div>
+								<div class="mt-10 d-flex justify-content-between align-items-center">
+									<a href="#" class="waves-effect waves-light btn btn-primary mb-5">View Applications</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+                {%endfor%}
+				{%else%}
+				<p>No Job Found</p>
+				{%endif%}
+
+			</div>
+		</section>
+		<!-- /.content -->
+		  <script>
+	  SearchLocation().then( (city) => autocomplete(document.getElementById("id_location"), city) );
+
+		  </script>
+  <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
+
+
+
+	  </div>
+  </div>
+    {%endblock%}
+
+</body>

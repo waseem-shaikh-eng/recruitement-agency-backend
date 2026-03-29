@@ -1,0 +1,254 @@
+{%extends 'RecruiterAgency.html'%}
+
+<html lang="en">
+  <head>
+	  {%load static%}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="/static/images/favicon.ico">
+	  <title>Dashboard</title>
+      {%block css%}
+        <link rel="stylesheet" href="{%static 'recruit/css/recruit.css'%}?v1.0">
+        <script src="https://cdn.jsdelivr.net/npm/mammoth@1.4.8/mammoth.browser.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/1.10.100/pdf.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.entry.min.js" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/1.10.100/pdf.worker.min.js"></script>
+        <script src="{%static 'recruit/js/helper/helper.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/extractWordDocForSingle.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/extractPDFDocForSingle.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/formAjax.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/form.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/createForm.js'%}?v1.0"></script>
+        <script src="https://code.jquery.com/jquery-1.12.0.min.js"></script>
+        <script src="{%static 'recruit/js/helper/DataStream.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/helper/msg.reader.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/helper/Regex.js'%}?v1.0"></script>
+      {%endblock%}
+
+
+	<!-- Vendors Style-->
+	<link rel="stylesheet" href="{% static 'css/vendors_css.css' %}">
+
+	<!-- Style-->
+	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'css/skin_color.css' %}">
+
+  </head>
+
+<body class="hold-transition light-skin sidebar-mini theme-primary">
+	{%block body%}
+
+  <div class="content-wrapper">
+    <h3 class="text-center">Fill manualy</h3>
+        <ul id="progressbar">
+          <li class="active" id="account"><strong>Personal Details</strong></li>
+          <li id="personal"><strong>Experiance</strong></li>
+          <li id="payment"><strong>Additional Information</strong></li>
+          <li id="confirm"><strong>Finish</strong></li>
+        </ul>
+      <form action="" method="post" id="form">
+          {%csrf_token%}
+        <fieldset>
+
+          <h3>Personal Details</h3>
+
+          <p>
+            {{form.fullname.label}}
+            {{form.fullname}}
+          </p>
+
+
+          <p>
+            {{form.mobile.label}}
+            {{form.mobile}}
+          </p>
+
+
+          <p>
+            {{form.secondary_mobile.label}}
+            {{form.secondary_mobile}}
+          </p>
+
+
+          <p>
+            {{form.email.label}}
+            {{form.email}}
+          </p>
+
+
+          <p>
+            {{form.secondary_email.label}}
+            {{form.secondary_email}}
+          </p>
+
+          <p>
+            {{form.linkedInUrl.label}}
+            {{form.linkedInUrl}}
+          </p>
+
+          <p>
+            {{form.address.label}}
+            {{form.address}}
+          </p>
+
+          <p>
+            {{form.city.label}}
+            {{form.city}}
+          </p>
+
+
+          <p>
+            {{form.state.label}}
+            {{form.state}}
+          </p>
+
+
+          <p>
+            {{form.Zipcode.label}}
+            {{form.Zipcode}}
+          </p>
+
+
+          <p>
+            {{form.technicalSkill.label}}
+            {{form.technicalSkill}}
+          </p>
+          <input type="button" name="next" class="next action-button" value="Next" />
+        </fieldset>
+
+        <fieldset>
+          <h3>Experiance</h3>
+
+          <p>
+            {{form.experience.label}}
+            {{form.experience}}
+          </p>
+
+          <p>
+            {{form.last_job_city.label}}
+            {{form.last_job_city}}
+          </p>
+
+
+          <p>
+            {{form.last_job_state.label}}
+            {{form.last_job_state}}
+          </p>
+
+          <p>
+            {{form.last_job_Zipcode.label}}
+            {{form.last_job_Zipcode}}
+          </p>
+          <input type="button" name="next" class="next action-button" value="Next" />
+          <input type="button" name="previous" class="previous action-button-previous" value="Previous" />
+        </fieldset>
+
+        <fieldset>
+          <h3> Additional Informations</h3>
+
+          <p>
+            {{form.work_status.label}}
+            {{form.work_status}}
+          </p>
+
+
+          <p>
+            {{form.relocate.label}}
+            {{form.relocate}}
+          </p>
+
+
+          <p>
+            {{form.security_clearance.label}}
+            {{form.security_clearance}}
+          </p>
+
+          <p>
+            {{form.currentCareer.label}}
+            {{form.currentCareer}}
+          </p>
+
+
+          <p>
+            {{form.selectedLocation.label}}
+            {{form.selectedLocation}}
+          </p>
+
+
+          <p>
+            {{form.targetJob.label}}
+            {{form.targetJob}}
+          </p>
+
+
+          <p>
+            {{form.willingnessToTravel.label}}
+            {{form.willingnessToTravel}}
+          </p>
+
+
+          <p>
+            {{form.occupation.label}}
+            {{form.occupation}}
+          </p>
+
+
+          <p>
+            {{form.citizenship.label}}
+            {{form.citizenship}}
+          </p>
+
+
+          <p>
+            {{form.desired_salary.label}}
+            {{form.desired_salary}}
+          </p>
+
+
+          <p>
+            {{form.desired_job.label}}
+            {{form.desired_job}}
+          </p>
+
+
+          <p>
+            {{form.desired_status.label}}
+            {{form.desired_status}}
+          </p>
+
+
+          <p>
+            {{form.industry.label}}
+            {{form.industry}}
+          </p>
+
+
+          <p>
+            {{form.work_experience.label}}
+            {{form.work_experience}}
+          </p>
+
+
+          <p>
+            {{form.availability.label}}
+            {{form.availability}}
+          </p>
+          <input type="submit" class="submit action-button" value="Submit" />
+<!--          <button type="submit" class="submit action-button" form="form">Submit</button>-->
+          <input type="button" name="previous" class="previous action-button-previous" value="Previous" />
+        </fieldset>
+      </form>
+<!--      <div id="id_template_data" hidden></div>-->
+      <div id="result2" hidden></div>
+	  {%if time%}
+	  	<b>Time Taken: {{time}}</b>
+	  {%endif%}
+  </div>
+    <button type="button" onclick="reset" hidden>reset</button>
+	{%endblock%}
+	
+</body>
+</html>

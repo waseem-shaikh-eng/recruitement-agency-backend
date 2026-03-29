@@ -1,0 +1,98 @@
+{%extends 'RecruiterAgency.html'%}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+	  {%load static%}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="/static/images/favicon.ico">
+	  <title>Dashboard</title>
+      {%block css%}
+        <link rel="stylesheet" href="{%static 'recruit/css/recruit.css'%}?v1.0">
+      {%endblock%}
+
+
+	<!-- Vendors Style-->
+	<link rel="stylesheet" href="{% static 'css/vendors_css.css' %}">
+
+	<!-- Style-->
+	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'css/skin_color.css' %}">
+
+  </head>
+
+<body class="hold-transition light-skin sidebar-mini theme-primary">
+	{%block body%}
+
+  <div class="content-wrapper">
+      <div class="d-flex justify-content-between">
+          <h2>Manage Job Post</h2>
+          <a href="{%url 'JobCreateView'%}">
+              <button class="btn btn-success">Post New Job</button>
+          </a>
+      </div>
+          <div class="table-responsive">
+            <table class="table">
+                <thead class="bg-primary">
+                    <tr>
+                        <th>Position</th>
+                        <th>Company Name</th>
+                        <th>Posted</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {%if jobs%}
+                {%for job in jobs%}
+                    <tr>
+                        <td>{{job.position}}</td>
+                        <td>{{job.company_name.first_name}} {{user.company_name.last_name}}</td>
+                        <td>{{job.posted}}</td>
+                        <td>
+                            <a href="{%url 'UpdateJob' job.id%}"><button class="btn btn-warning" data-toggle="modal" data-target="#modal-default2">Edit</button></a>
+                            <button class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Delete</button>
+<!--                            Delete Modal-->
+                            <div class="modal fade" id="modal-default">
+                              <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                  <div class="modal-header">
+                                    <h4 class="modal-title">Delete</h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                      <span aria-hidden="true">&times;</span></button>
+                                  </div>
+                                  <div class="modal-body">
+                                    <p>Are you sure want to delete?</p>
+                                  </div>
+                                  <div class="modal-footer">
+                                    <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                    <a href="{%url 'DeleteJob' job.id%}"><button type="button" class="btn btn-primary float-right">Yes</button></a>
+                                  </div>
+                                </div>
+                                <!-- /.modal-content -->
+                              </div>
+                              <!-- /.modal-dialog -->
+                          </div>
+
+                        </td>
+                    </tr>
+                {%endfor%}
+                {%else%}
+                <tr>
+                    <td>No Job Posted</td>
+                </tr>
+                {%endif%}
+                </tbody>
+            </table>
+        </div>
+  </div>
+    <button type="button" onclick="reset" hidden>reset</button>
+
+
+	{%endblock%}
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+{% extends 'index.html' %}
+<head>
+	  {%load static%}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="/static/images/favicon.ico">
+	  <title>Jobs</title>
+      {%block css%}
+        <link rel="stylesheet" href="{%static 'recruit/css/recruit.css'%}?v1.0">
+        <script src="https://cdn.jsdelivr.net/npm/mammoth@1.4.8/mammoth.browser.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/1.10.100/pdf.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.entry.min.js" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/1.10.100/pdf.worker.min.js"></script>
+        <script src="{%static 'recruit/js/helper/helper.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/extractWordDocForSingle.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/extractPDFDocForSingle.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/formAjax.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/form.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/createForm.js'%}?v1.0"></script>
+        <script src="https://code.jquery.com/jquery-1.12.0.min.js"></script>
+        <script src="{%static 'recruit/js/helper/DataStream.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/helper/msg.reader.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/helper/Regex.js'%}?v1.0"></script>
+      {%endblock%}
+
+
+	<!-- Vendors Style-->
+	<link rel="stylesheet" href="{% static 'css/vendors_css.css' %}">
+
+	<!-- Style-->
+	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'css/skin_color.css' %}">
+
+  </head>
+<body class="hold-transition light-skin sidebar-mini theme-primary">
+  {%block body%}
+    <div class="content-wrapper">
+      <div class="d-flex justify-content-around">
+        <div class="border text-left w-75">
+          <h3>Profile</h3>
+          <h2>{{profile.fullname}}</h2>
+          <p>{{profile.email}}</p>
+          <p>{{profile.mobile}}</p>
+
+          <p class="d-inline-block text-truncate" style="max-width: 250px;">{{profile.experience}}</p>
+          <br/>
+          <a href="{%url 'UpdateUserForm' profile.id%}?next={{ request.path|urlencode }}"><button class="btn btn-light">Edit Resume</button></a>
+          <a href="{%url 'ApplyJob' job.id%}"><button class="btn btn-primary">Submit Form</button></a>
+        </div>
+        <div class="w-75">
+          <h2>Job Details</h2>
+          <h1>{{job.position}}</h1>
+          <p>{{job.description | safe}}</p>
+        </div>
+      </div>
+    </div>
+
+  {%endblock%}
+</body>

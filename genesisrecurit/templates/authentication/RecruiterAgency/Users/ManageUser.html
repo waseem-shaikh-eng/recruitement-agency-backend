@@ -1,0 +1,159 @@
+{%extends 'RecruiterAgency.html'%}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+	  {%load static%}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="/static/images/favicon.ico">
+	  <title>Dashboard</title>
+      {%block css%}
+        <link rel="stylesheet" href="{%static 'recruit/css/recruit.css'%}?v1.0">
+      <link href="{%static 'recruit/css/recruite.css'%}?v1.1" rel="stylesheet">
+      {%endblock%}
+
+
+	<!-- Vendors Style-->
+	<link rel="stylesheet" href="{% static 'css/vendors_css.css' %}">
+
+	<!-- Style-->
+	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'css/skin_color.css' %}">
+
+  </head>
+
+<body class="hold-transition light-skin sidebar-mini theme-primary">
+	{%block body%}
+
+  <div class="content-wrapper">
+      <div class="d-flex justify-content-between">
+          <h2>Manage User</h2>
+          <a href="{%url 'CreateRecruiterUser'%}">
+              <button class="btn btn-success">Add New User</button>
+          </a>
+      </div>
+          <div class="table-responsive">
+            <table class="table">
+                <thead class="bg-info">
+                    <tr>
+                        <th>Full Name</th>
+                        <th>User Type</th>
+                        <th>Report to</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {%if user_list%}
+                {%for user in user_list%}
+                    <tr>
+                        <td>{{user.first_name}} {{user.last_name}}</td>
+                        <td>{{user.get_user_type}}</td>
+                        <td>{{user.reporting_to}}</td>
+                        <td>
+                            <a href="{%url 'UpdateUser' user.id%}"><button class="btn btn-warning" data-toggle="modal" data-target="#modal-default2">Edit</button></a>
+                            <button class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Delete</button>
+<!--                            Delete Modal-->
+                            <div class="modal fade" id="modal-default">
+                              <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                  <div class="modal-header">
+                                    <h4 class="modal-title">Delete</h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                      <span aria-hidden="true">&times;</span></button>
+                                  </div>
+                                  <div class="modal-body">
+                                    <p>Are you sure want to delete?</p>
+                                  </div>
+                                  <div class="modal-footer">
+                                    <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                    <a href="{%url 'DeleteUser' user.id%}"><button type="button" class="btn btn-primary float-right">Yes</button></a>
+                                  </div>
+                                </div>
+                                <!-- /.modal-content -->
+                              </div>
+                              <!-- /.modal-dialog -->
+                          </div>
+
+                        </td>
+                    </tr>
+                {%endfor%}
+                {%else%}
+                <tr>
+                    <td>No User not found</td>
+                </tr>
+                {%endif%}
+                </tbody>
+            </table>
+              <div class="tf-tree example">
+              <ul>
+                <li>
+                    {%if request.user.profile%}
+                    <img class="rounded-circle w-50" src="{{request.user.profile.url}}"/>
+                    {%else%}
+                    <img class="rounded-circle w-50" src="https://picsum.photos/200"/>
+                    {%endif%}
+                  <span class="tf-nc">{{request.user.first_name}} {{request.user.last_name}}</span>
+                  <ul>
+                      {%for user in user_list%}
+                    <li>
+                        {%if user.reporting_to == request.user%}
+                        {%if user.profile%}
+                        <img class="rounded-circle h-50 w-50" src="{{user.profile.url}}"/>
+                        {%else%}
+                        <img class="rounded-circle h-50 w-50" src="https://picsum.photos/200"/>
+                        {%endif%}
+                      <span class="tf-nc">{{user.first_name}} {{user.last_name}}</span>
+                      <ul>
+                          {%for user_child in user.reporting_to_user.all%}
+                        <li>
+                            {%if user_child.profile%}
+                            <img class="rounded-circle h-50 w-50" src="{{user_child.profile.url}}"/>
+                            {%else%}
+                            <img class="rounded-circle h-50 w-50" src="https://picsum.photos/200"/>
+                            {%endif%}
+                          <span class="tf-nc">{{user_child.first_name}} {{user_child.last_name}}</span>
+                            {%if user_child.reporting_to_user.all%}
+                          <ul>
+                              {%for user_grand_child in user_child.reporting_to_user.all%}
+
+                            <li>
+                                {%if user_grand_child.profile%}
+                                <img class="rounded-circle h-50 w-50" src="{{user_grand_child.profile.url}}"/>
+                                {%else%}
+                                <img class="rounded-circle h-50 w-50" src="https://picsum.photos/200"/>
+                                {%endif%}
+                                <b class="tf-nc">{{user_grand_child.first_name}} {{user_grand_child.last_name}}</b>
+                            </li>
+                              {%endfor%}
+                          </ul>
+                            {%endif%}
+                        </li>
+                          {%endfor%}
+                      </ul>
+                    </li>
+                      {%endif%}
+                      {%endfor%}
+<!--                    <li>-->
+<!--                      <span class="tf-nc">3</span>-->
+<!--                      <ul>-->
+<!--                        <li><span class="tf-nc">7</span></li>-->
+<!--                        <li><span class="tf-nc">8</span></li>-->
+<!--                      </ul>-->
+<!--                    </li>-->
+                  </ul>
+                </li>
+              </ul>
+            </div>
+        </div>
+  </div>
+    <button type="button" onclick="reset" hidden>reset</button>
+
+
+	{%endblock%}
+
+</body>
+</html>

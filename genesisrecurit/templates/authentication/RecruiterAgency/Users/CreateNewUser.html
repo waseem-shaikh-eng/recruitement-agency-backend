@@ -1,0 +1,96 @@
+{%extends 'RecruiterAgency.html'%}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+	  {%load static%}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="/static/images/favicon.ico">
+	  <title>Dashboard</title>
+      {%block css%}
+        <link rel="stylesheet" href="{%static 'recruit/css/recruit.css'%}?v1.0">
+      {%endblock%}
+
+
+	<!-- Vendors Style-->
+	<link rel="stylesheet" href="{% static 'css/vendors_css.css' %}">
+
+	<!-- Style-->
+	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'css/skin_color.css' %}">
+
+  </head>
+
+<body class="hold-transition light-skin sidebar-mini theme-primary">
+	{%block body%}
+
+  <div class="content-wrapper">
+      <h1>Create User</h1>
+          <form action="" enctype="multipart/form-data" method="post" id="form">
+          {%csrf_token%}
+          <div>
+<!--            {{form.as_p}}-->
+            {{form.errors}}
+              <p>
+                  {{form.profile.label}}
+                  {{form.profile}}
+              </p>
+              <p>
+                  {{form.first_name.label}}
+                  {{form.first_name}}
+              </p>
+              <p>
+                  {{form.last_name.label}}
+                  {{form.last_name}}
+              </p>
+              <p>
+                  {{form.email.label}}
+                  {{form.email}}
+              </p>
+              <p>
+                  {{form.mobile.label}}
+                  {{form.mobile}}
+              </p>
+              <p>
+                  {{form.user_role.label}}
+                  <div class="d-flex ">
+                      {{form.user_role}}
+                    </br>
+                      <a href="{%url 'CreateUserRole'%}?next={{ request.path|urlencode }}" class="btn btn-primary"><i class="fa fa-plus" aria-hidden="true"></i>Add User Role</a>
+                  </div>
+              </p>
+              <p>
+                  {{form.reporting_to.label}}
+                  {{form.reporting_to}}
+              </p>
+              <p class="w-75">
+                  {{form.manage_user.label}}
+                  {{form.manage_user}}
+                  <input type="checkbox">
+              </p>
+              <p>
+                  {{form.manage_company.label}}
+                  {{form.manage_company}}
+              </p>
+              <p>
+                  {{form.manage_job.label}}
+                  {{form.manage_job}}
+              </p>
+              <p>
+                  {{form.manage_Resume}}
+                  {{form.manage_Resume.label}}
+              </p>
+          </div>
+      <button type="submit" class="btn btn-dark" value="Submit" form="form"> Submit </button>
+	  </form>
+  </div>
+    <button type="button" onclick="reset" hidden>reset</button>
+
+	{%endblock%}
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+{%extends 'RecruiterAgency.html'%}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+	  {%load static%}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="/static/images/favicon.ico">
+	  <title>Dashboard</title>
+      {%block css%}
+        <link rel="stylesheet" href="{%static 'recruit/css/recruit.css'%}?v1.0">
+      {%endblock%}
+
+
+	<!-- Vendors Style-->
+	<link rel="stylesheet" href="{% static 'css/vendors_css.css' %}">
+
+	<!-- Style-->
+	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'css/skin_color.css' %}">
+
+  </head>
+
+<body class="hold-transition light-skin sidebar-mini theme-primary">
+	{%block body%}
+
+  <div class="content-wrapper">
+      <div class="d-flex justify-content-between">
+          <h2>Position: {{job.job.position}}</h2>
+      </div>
+      <hr>
+          <div class="table-responsive">
+              <h3>{{job.applied_by.first_name}} {{job.applied_by.last_name}}</h3>
+              <p><b>Location:</b> {{resume.address}} {{resume.city}}, {{resume.state}}, {{resume.Zipcode}}</p>
+              <p><b>Email:</b> {{job.applied_by.email}}</p>
+              <p><b>contact details:</b> {{job.applied_by.mobile}}</p>
+              <b>Experience:</b>
+              <p>{{resume.experience}}</p>
+              <b>Technical Skill</b>
+              <p>{{resume.technicalSkill}}</p>
+              <a href="{{resume.file.url}}">Download Hard copy</a>
+        </div>
+  </div>
+    <button type="button" onclick="reset" hidden>reset</button>
+
+
+	{%endblock%}
+
+</body>
+</html>

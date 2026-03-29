@@ -1,0 +1,134 @@
+{%extends 'index.html'%}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+	  {%load static%}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="/static/images/favicon.ico">
+	  <title>Dashboard</title>
+      {%block css%}
+        <link rel="stylesheet" href="{%static 'recruit/css/recruit.css'%}?v1.0">
+        <script src="https://cdn.jsdelivr.net/npm/mammoth@1.4.8/mammoth.browser.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/1.10.100/pdf.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.entry.min.js" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/1.10.100/pdf.worker.min.js"></script>
+        <script src="{%static 'recruit/js/helper/helper.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/extractWordDoc.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/extractPDFDoc.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/extractHTMLDoc.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/extractMSGDoc.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/formAjax.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/createForm.js'%}?v1.0"></script>
+        <script src="https://code.jquery.com/jquery-1.12.0.min.js"></script>
+        <script src="{%static 'recruit/js/helper/DataStream.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/helper/msg.reader.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/helper/Regex.js'%}?v1.0"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+      {%endblock%}
+
+
+	<!-- Vendors Style-->
+	<link rel="stylesheet" href="{% static 'css/vendors_css.css' %}">
+
+	<!-- Style-->
+	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'css/skin_color.css' %}">
+
+  </head>
+
+<body class="hold-transition light-skin sidebar-mini theme-primary">
+	{%block body%}
+
+  <div class="content-wrapper">
+      <div id="UploadedFile">
+      </div>
+      <button type="button" class="btn btn-dark" value="Submit" onclick="readFiles()" > Submit </button>
+          <form action="" enctype="multipart/form-data" method="post" id="form">
+          {%csrf_token%}
+          <div hidden>
+            {{form.as_p}}
+            {{form.errors}}
+          </div>
+          <div class="dragArea">
+              <i id="upload" class="fa fa-upload"></i>
+            <p hidden>
+                <label for="id_file">File:</label>
+                <input type="file" name="file" class="form-control pl-15 bg-transparent" placeholder="File" id="id_file" onchange="parseWordDocxFile(this)" ondurationchange="">
+            </p>
+          </div>
+	  </form>
+<!--      <div id="id_template_data" hidden></div>-->
+      <div id="result2" hidden></div>
+	  {%if time%}
+	  	<b>Time Taken: {{time}}</b>
+	  {%endif%}
+  </div>
+    <button type="button" onclick="reset" hidden>reset</button>
+
+	{%endblock%}
+{%block js%}
+    <script>
+        workAuthBlock();
+        workAuthCodeBlock();
+        stateBlock();
+        educationBlock();
+        removeBlockCode();
+        cityListName();
+        cityListZipcode();
+        ExperienceKeywordList();
+        PrepositionList();
+var fileList = []
+  const dragArea = document.querySelector('.dragArea')
+      dragArea.addEventListener("dragover", (event)=>{
+        event.preventDefault();
+        dragArea.classList.add('active')
+      })
+      dragArea.addEventListener("dragleave", ()=>{
+        dragArea.classList.remove('active')
+      })
+      dragArea.addEventListener("drop", (event)=>{
+        event.preventDefault();
+        fileList.push(...event.dataTransfer.files)
+        createList()
+      })
+      function readFiles() {
+          var n = fileList || [];
+          if (n.length) {
+            for (var i = 0; i < n.length; i++) {
+              fileName = n[i].name.split('.').pop();
+              if (fileName === 'docx' || fileName === 'doc') {
+                start = performance.now();
+                parseWordDocxFile(n[i]);
+                console.log(performance.now() - start);
+              } else if (fileName === 'pdf') {
+                start = performance.now();
+                ExtractText(n[i]);
+                console.log(performance.now() - start);
+              } else if (fileName === 'html' || fileName === 'htm') {
+                start = performance.now();
+                readHTML(n[i]);
+                console.log(performance.now() - start);
+              } else if (fileName === 'msg') {
+                start = performance.now();
+                readMSGFile(n[i]);
+                console.log(performance.now() - start);
+              }
+
+              $("#form")[0].reset();
+            }
+            fileList.length = 0
+            createList();
+          } else {
+            alert('no file are present to upload');
+          }
+        }
+        </script>
+{%endblock%}
+	
+</body>
+</html>

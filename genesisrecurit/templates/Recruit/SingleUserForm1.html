@@ -1,0 +1,392 @@
+{%extends 'IndvidualUser.html'%}
+
+<html lang="en">
+  <head>
+	  {%load static%}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="/static/images/favicon.ico">
+	  <title>Dashboard</title>
+      {%block css%}
+        <link rel="stylesheet" href="{%static 'recruit/css/recruit.css'%}?v1.0">
+        <script src="https://cdn.jsdelivr.net/npm/mammoth@1.4.8/mammoth.browser.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/1.10.100/pdf.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.entry.min.js" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/1.10.100/pdf.worker.min.js"></script>
+        <script src="{%static 'recruit/js/helper/helper.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/extractWordDocForSingle.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/extractPDFDocForSingle.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/formAjax.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/form.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/createForm.js'%}?v1.0"></script>
+        <script src="https://code.jquery.com/jquery-1.12.0.min.js"></script>
+        <script src="{%static 'recruit/js/helper/DataStream.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/helper/msg.reader.js'%}?v1.0"></script>
+        <script src="{%static 'recruit/js/helper/Regex.js'%}?v1.0"></script>
+      {%endblock%}
+
+
+	<!-- Vendors Style-->
+	<link rel="stylesheet" href="{% static 'css/vendors_css.css' %}">
+
+	<!-- Style-->
+	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'css/skin_color.css' %}">
+
+  </head>
+
+<body class="hold-transition light-skin sidebar-mini theme-primary">
+	{%block body%}
+
+  <div class="content-wrapper">
+      <form action="" enctype="multipart/form-data" method="post" id="form">
+          {%csrf_token%}
+        <p>
+          <label for="id_file">Upload Resume File:</label>
+          <input type="file" name="file" class="form-control pl-15 bg-transparent" placeholder="File" id="id_file"
+            onchange="fileUpload(this)">
+        </p>
+        <h3 for="id_fullname" class="text-center">OR</h3>
+        <h3 class="text-center">Fill manualy</h3>
+        <ul id="progressbar">
+          <li class="active" id="account"><strong>Personal Details</strong></li>
+          <li id="personal"><strong>Experiance</strong></li>
+          <li id="payment"><strong>Additional Information</strong></li>
+          <li id="confirm"><strong>Finish</strong></li>
+        </ul>
+        <fieldset>
+          <h3>Personal Details</h3>
+          <p>
+            <label for="id_fullname">Fullname:</label>
+            <input type="text" name="fullname" maxlength="255" class="form-control pl-15 bg-transparent"
+              placeholder="Fullname" id="id_fullname">
+          </p>
+
+
+          <p>
+            <label for="id_mobile">Mobile:</label>
+            <input type="text" name="mobile" maxlength="20" class="form-control pl-15 bg-transparent"
+              placeholder="Mobile" id="id_mobile">
+          </p>
+
+
+          <p>
+            <label for="id_secondary_mobile">Secondary mobile:</label>
+            <input type="text" name="secondary_mobile" maxlength="20" class="form-control pl-15 bg-transparent"
+              placeholder="Secondary mobile" id="id_secondary_mobile">
+          </p>
+
+
+          <p>
+            <label for="id_email">Email:</label>
+            <input type="text" name="email" maxlength="255" class="form-control pl-15 bg-transparent"
+              placeholder="Email" id="id_email">
+          </p>
+
+
+          <p>
+            <label for="id_secondary_email">Secondary email:</label>
+            <input type="text" name="secondary_email" maxlength="255" class="form-control pl-15 bg-transparent"
+              placeholder="Secondary email" id="id_secondary_email">
+          </p>
+
+          <p>
+            <label for="id_linkedInUrl">LinkedInUrl:</label>
+            <input type="text" name="linkedInUrl" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="LinkedInUrl" id="id_linkedInUrl">
+          </p>
+
+          <p>
+            <label for="id_address">Address:</label>
+            <input type="text" name="address" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="Address" id="id_address">
+          </p>
+
+          <p>
+            <label for="id_city">City:</label>
+            <input type="text" name="city" maxlength="25" class="form-control pl-15 bg-transparent" placeholder="City"
+              id="id_city">
+          </p>
+
+
+          <p>
+            <label for="id_state">State:</label>
+            <input type="text" name="state" maxlength="25" class="form-control pl-15 bg-transparent" placeholder="State"
+              id="id_state">
+          </p>
+
+
+          <p>
+            <label for="id_Zipcode">Zipcode:</label>
+            <input type="text" name="Zipcode" maxlength="25" class="form-control pl-15 bg-transparent"
+              placeholder="Zipcode" id="id_Zipcode">
+          </p>
+          <div hidden>
+            <p>
+              <label for="id_with_mobile_zipcode">With mobile zipcode:</label>
+              <input type="text" name="with_mobile_zipcode" maxlength="25" class="form-control pl-15 bg-transparent"
+                placeholder="With mobile zipcode" id="id_with_mobile_zipcode">
+            </p>
+
+
+            <p>
+              <label for="id_with_mobile_city">With mobile city:</label>
+              <input type="text" name="with_mobile_city" maxlength="25" class="form-control pl-15 bg-transparent"
+                placeholder="With mobile city" id="id_with_mobile_city">
+            </p>
+
+
+            <p>
+              <label for="id_with_mobile_state">With mobile state:</label>
+              <input type="text" name="with_mobile_state" maxlength="25" class="form-control pl-15 bg-transparent"
+                placeholder="With mobile state" id="id_with_mobile_state">
+            </p>
+          </div>
+          <input type="button" name="next" class="next action-button" value="Next" />
+        </fieldset>
+
+        <fieldset>
+          <h3>Experiance</h3>
+
+          <p>
+            <label for="id_experience">Experience:</label>
+            <textarea name="experience" cols="40" rows="10" class="form-control pl-15 bg-transparent"
+              placeholder="Experience" id="id_experience">
+                      </textarea>
+          </p>
+
+          <p>
+            <label for="id_last_job_city">Last job city:</label>
+            <input type="text" name="last_job_city" maxlength="25" class="form-control pl-15 bg-transparent"
+              placeholder="Last job city" id="id_last_job_city">
+          </p>
+
+
+          <p>
+            <label for="id_last_job_state">Last job state:</label>
+            <input type="text" name="last_job_state" maxlength="25" class="form-control pl-15 bg-transparent"
+              placeholder="Last job state" id="id_last_job_state">
+          </p>
+
+          <p>
+            <label for="id_last_job_Zipcode">Last job Zipcode:</label>
+            <input type="text" name="last_job_Zipcode" maxlength="25" class="form-control pl-15 bg-transparent"
+              placeholder="Last job Zipcode" id="id_last_job_Zipcode">
+          </p>
+          <input type="button" name="next" class="next action-button" value="Next" />
+          <input type="button" name="previous" class="previous action-button-previous" value="Previous" />
+        </fieldset>
+
+        <fieldset>
+          <h3> Additional Informations</h3>
+
+          <p>
+            <label for="id_work_status">Work status:</label>
+            <input type="text" name="work_status" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="Work status" id="id_work_status">
+          </p>
+
+
+          <p>
+            <label for="id_relocate">Relocate:</label>
+            <input type="text" name="relocate" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="Relocate" id="id_relocate">
+          </p>
+
+
+          <p>
+            <label for="id_security_clearance">Security clearance:</label>
+            <input type="text" name="security_clearance" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="Security clearance" id="id_security_clearance">
+          </p>
+
+          <p>
+            <label for="id_currentCareer">Current Career:</label>
+            <input type="text" name="currentCareer" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="CurrentCareer" id="id_currentCareer">
+          </p>
+
+
+          <p>
+            <label for="id_selectedLocation">Selected Location:</label>
+            <input type="text" name="selectedLocation" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="SelectedLocation" id="id_selectedLocation">
+          </p>
+
+
+          <p>
+            <label for="id_targetJob">Target Job:</label>
+            <input type="text" name="targetJob" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="TargetJob" id="id_targetJob">
+          </p>
+
+
+          <p>
+            <label for="id_willingnessToTravel">Willingness To Travel:</label>
+            <input type="text" name="willingnessToTravel" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="WillingnessToTravel" id="id_willingnessToTravel">
+          </p>
+
+
+          <p>
+            <label for="id_occupation">Occupation:</label>
+            <input type="text" name="occupation" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="Occupation" id="id_occupation">
+          </p>
+
+
+          <p>
+            <label for="id_citizenship">Citizenship:</label>
+            <input type="text" name="citizenship" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="Citizenship" id="id_citizenship">
+          </p>
+
+
+          <p>
+            <label for="id_desired_salary">Desired salary:</label>
+            <input type="text" name="desired_salary" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="Desired salary" id="id_desired_salary">
+          </p>
+
+
+          <p>
+            <label for="id_desired_job">Desired job:</label>
+            <input type="text" name="desired_job" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="Desired job" id="id_desired_job">
+          </p>
+
+
+          <p>
+            <label for="id_desired_status">Desired status:</label>
+            <input type="text" name="desired_status" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="Desired status" id="id_desired_status">
+          </p>
+
+
+          <p>
+            <label for="id_industry">Industry:</label>
+            <input type="text" name="industry" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="Industry" id="id_industry">
+          </p>
+
+
+          <p>
+            <label for="id_work_experience">Work experience:</label>
+            <input type="text" name="work_experience" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="Work experience" id="id_work_experience">
+          </p>
+
+
+          <p>
+            <label for="id_availability">Availability:</label>
+            <input type="text" name="availability" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="Availability" id="id_availability">
+          </p>
+          <button type="button" class="submit action-button" value="Submit" onclick="readFiles()"> Submit </button>
+          <input type="button" name="previous" class="previous action-button-previous" value="Previous" />
+        </fieldset>
+
+        <div hidden>
+          <p>
+            <label for="id_document_type">Document type:</label>
+            <input type="text" name="document_type" maxlength="250" class="form-control pl-15 bg-transparent"
+              placeholder="Document type" id="id_document_type">
+          </p>
+
+
+          <p>
+            <label for="id_technicalSkill">TechnicalSkill:</label>
+            <textarea name="technicalSkill" cols="40" rows="10" class="form-control pl-15 bg-transparent"
+              placeholder="TechnicalSkill" id="id_technicalSkill">
+            </textarea>
+          </p>
+
+
+          <p>
+            <label for="id_original_data">Original data:</label>
+            <textarea name="original_data" cols="40" rows="10" class="form-control pl-15 bg-transparent"
+              placeholder="Original data" id="id_original_data">
+            </textarea>
+          </p>
+
+
+          <p>
+            <label for="id_change_data">Change data:</label>
+            <textarea name="change_data" cols="40" rows="10" class="form-control pl-15 bg-transparent"
+              placeholder="Change data" id="id_change_data">
+            </textarea>
+          </p>
+
+
+          <p>
+            <label for="id_template_data">Template data:</label>
+            <textarea name="template_data" cols="40" rows="10" class="form-control pl-15 bg-transparent"
+              placeholder="Template data" id="id_template_data">
+            </textarea>
+          </p>
+
+
+          <p>
+            <label for="id_email_body">Email body:</label>
+            <textarea name="email_body" cols="40" rows="10" class="form-control pl-15 bg-transparent"
+              placeholder="Email body" id="id_email_body">
+            </textarea>
+          </p>
+        </div>
+
+      </form>
+<!--      <div id="id_template_data" hidden></div>-->
+      <div id="result2" hidden></div>
+	  {%if time%}
+	  	<b>Time Taken: {{time}}</b>
+	  {%endif%}
+  </div>
+    <button type="button" onclick="reset" hidden>reset</button>
+
+	{%endblock%}
+{%block js%}
+    <script>
+        removeBlockCode();
+        educationBlock();
+        stateBlock();
+        workAuthBlock();
+        workAuthCodeBlock();
+        cityListName();
+        cityListZipcode();
+        ExperienceKeywordList();
+        PrepositionList();
+        var fileList = []
+        function fileUpload(event){
+          let file = event.files[0]
+          let fileName = file.name.split(".").pop()
+          if (fileName === 'docx') {
+                start = performance.now();
+                parseWordDocxFile(file);
+                console.log(performance.now() - start);
+              } else if (fileName === 'pdf') {
+                start = performance.now();
+                ExtractText(file);
+                console.log(performance.now() - start);
+              } else if (fileName === 'html' || fileName === 'htm') {
+                start = performance.now();
+                readHTML(file);
+                console.log(performance.now() - start);
+              } else if (fileName === 'msg') {
+                start = performance.now();
+                readMSGFile(file);
+                console.log(performance.now() - start);
+              }
+
+        }
+        function readFiles(){
+          let file = document.getElementById('id_file').files[0];
+          createForm(file);
+        }
+      </script>
+{%endblock%}
+	
+</body>
+</html>

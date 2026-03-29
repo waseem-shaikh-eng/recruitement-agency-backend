@@ -1,0 +1,185 @@
+{%extends 'RecruiterAgency.html'%}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {%load static%}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="/static/images/favicon.ico">
+    <title>Dashboard</title>
+    {%block css%}
+    <link rel="stylesheet" href="{%static 'recruit/css/recruit.css'%}?v1.0">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+	  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/js/bootstrap.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.9/summernote-bs4.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.9/summernote-bs4.js"></script>
+    <script src="{%static 'recruit/js/form.js'%}?v1.0"></script>
+    <script src="{%static 'recruit/js/helper/helper.js'%}?v1.0"></script>
+	<script src="{%static 'recruit/js/formAjax.js'%}"></script>
+
+    <!-- include summernote css/js-->
+    {%endblock%}
+
+
+    <!-- Vendors Style-->
+    <link rel="stylesheet" href="{% static 'css/vendors_css.css' %}">
+
+    <!-- Style-->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/skin_color.css' %}">
+
+</head>
+
+<body class="hold-transition light-skin sidebar-mini theme-primary">
+    {%block body%}
+
+    <div class="content-wrapper">
+        <h1>Update Job</h1>
+        <div class="">
+            <form enctype="multipart/form-data" method="post" id="form">
+                {%csrf_token%}
+                {{form.as_p}}
+<!--                <input type="submit" class="submit action-button" value="Submit">-->
+                <button type="submit" class="btn btn-success">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    {%endblock%}
+    {%block js%}
+    <script>
+    SearchLocation().then( (city) => autocomplete(document.getElementById("id_city"), city) );
+    $('#id_about_company').summernote({
+      tabsize: 2,
+      height: 300,
+      toolbar: [
+            ['style', ['style']],
+            ['font', ['bold', 'italic', 'underline', 'clear']],
+            ['font', ['bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'clear']],
+            ['fontname', ['fontname']],
+            ['fontsize', ['fontsize']],
+            ['color', ['color']],
+            ['para', ['ul', 'ol', 'paragraph']],
+            ['height', ['height']],
+            ['table', ['table']],
+            ['insert', ['link', 'picture', 'hr']],
+            //['view', ['fullscreen', 'codeview']],
+            ['help', ['help']]
+        ],
+      callbacks: {
+        onKeyup: function(e) {
+        if ($(this).val() !== '<p><br></p>'){
+            $('.about_company').css("visibility", "visible");
+        }else{
+            $('.about_company').css("visibility", "hidden");
+        }
+        $("#about_company").html($(this).val());
+        }
+      }
+    });
+
+    $('#id_description').summernote({
+      tabsize: 2,
+      height: 300,
+      toolbar: [
+            ['style', ['style']],
+            ['font', ['bold', 'italic', 'underline', 'clear']],
+            ['font', ['bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'clear']],
+            ['fontname', ['fontname']],
+            ['fontsize', ['fontsize']],
+            ['color', ['color']],
+            ['para', ['ul', 'ol', 'paragraph']],
+            ['height', ['height']],
+            ['table', ['table']],
+            ['insert', ['link', 'picture', 'hr']],
+            //['view', ['fullscreen', 'codeview']],
+            ['help', ['help']]
+        ],
+      callbacks: {
+        onKeyup: function(e) {
+        if ($(this).val() !== '<p><br></p>'){
+            $('.description').css("visibility", "visible");
+        }else{
+            $('.description').css("visibility", "hidden");
+        }
+            $("#description").html($(this).val());
+        }
+      }
+    });
+    $('#id_resposibility').summernote({
+      tabsize: 2,
+      height: 300,
+      toolbar: [
+            ['style', ['style']],
+            ['font', ['bold', 'italic', 'underline', 'clear']],
+            ['font', ['bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'clear']],
+            ['fontname', ['fontname']],
+            ['fontsize', ['fontsize']],
+            ['color', ['color']],
+            ['para', ['ul', 'ol', 'paragraph']],
+            ['height', ['height']],
+            ['table', ['table']],
+            ['insert', ['link', 'picture', 'hr']],
+            //['view', ['fullscreen', 'codeview']],
+            ['help', ['help']]
+        ],
+      callbacks: {
+        onKeyup: function(e) {
+        if ($(this).val() !== '<p><br></p>'){
+            $('.responsibilites').css("visibility", "visible");
+        }else{
+            $('.responsibilites').css("visibility", "hidden");
+        }
+            $("#responsibilites").html($(this).val());
+        }
+      }
+    });
+    $('#id_eligiblity').summernote({
+      tabsize: 2,
+      height: 300,
+      toolbar: [
+            ['style', ['style']],
+            ['font', ['bold', 'italic', 'underline', 'clear']],
+            ['font', ['bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'clear']],
+            ['fontname', ['fontname']],
+            ['fontsize', ['fontsize']],
+            ['color', ['color']],
+            ['para', ['ul', 'ol', 'paragraph']],
+            ['height', ['height']],
+            ['table', ['table']],
+            ['insert', ['link', 'picture', 'hr']],
+            //['view', ['fullscreen', 'codeview']],
+            ['help', ['help']]
+        ],
+      callbacks: {
+        onKeyup: function(e) {
+        if ($(this).val() !== '<p><br></p>'){
+            $('.eligibility').css("visibility", "visible");
+        }else{
+            $('.eligibility').css("visibility", "hidden");
+        }
+            $("#eligibility").html($(this).val());
+        }
+      }
+    });
+    $("#id_Key_Skill").change(function () {
+        $("#id_KeySkill").val($(this).val());
+        $("#keySkill").html($(this).val());
+
+    });
+
+
+    </script>
+
+    {%endblock%}
+</body>
+
+</html>
